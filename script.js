@@ -9,22 +9,39 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function setLink(id, href) {
-    var el = $(id);
-    if (!el) return;
-    if (href) {
-      el.setAttribute("href", href);
-    } else {
-      el.setAttribute("hidden", "");
-    }
+  var viewer = $("viewer");
+  var frame = $("viewerFrame");
+
+  function openViewer(title, href) {
+    $("viewerTitle").textContent = title;
+    frame.data = href;
+    $("viewerDownload").href = href;
+    $("viewerOpen").href = href;
+    viewer.hidden = false;
+    document.body.classList.add("locked");
+  }
+
+  function closeViewer() {
+    viewer.hidden = true;
+    frame.data = "";
+    document.body.classList.remove("locked");
   }
 
   document.title = d.name + " — Portofolio";
-  $("heroTagline").textContent = d.tagline;
-  $("heroText").textContent = d.heroText;
   $("heroPhoto").src = d.photos.hero;
   $("heroPhoto").alt = d.name;
 
-  setLink("btnPortfolio", d.files.portfolio);
-  setLink("btnCvView", d.files.cv);
+  $("openPortfolio").addEventListener("click", function () {
+    openViewer("Portofolio", d.files.portfolio);
+  });
+  $("openCv").addEventListener("click", function () {
+    openViewer("Curriculum Vitae", d.files.cv);
+  });
+  $("viewerClose").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (e) {
+    if (e.target === viewer) closeViewer();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !viewer.hidden) closeViewer();
+  });
 })();

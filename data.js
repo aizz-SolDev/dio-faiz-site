@@ -2,15 +2,13 @@
 // Kalau ada bagian yang tidak dipakai, kosongkan array-nya (misalnya certificates: []).
 window.SITE_DATA = {
   name: "Dio Faiz Rizqullah",
-  tagline: "Mahasiswa, pembelajar, dan pembangun ide.",
-  heroText: "Halo, saya Dio. Ini tempat semua portofolio, CV, dan sertifikat saya dikumpulkan dalam satu halaman.",
   linkedin: "https://www.linkedin.com/in/diofaiz/",
   files: {
     portfolio: "assets/Portfolio-Dio-Faiz-Rizqullah.pdf",
     cv: "assets/CV-Dio-Faiz-Rizqullah.pdf"
   },
   photos: {
-    hero: "assets/foto-2.jpg",
+    hero: "assets/DEWI%20(8).JPG",
     about: "assets/foto-1.jpg"
   },
   about: [
