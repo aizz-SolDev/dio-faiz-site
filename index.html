@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dio Faiz Rizqullah — portofolio, CV, dan sertifikat.">
+  <title>Dio Faiz Rizqullah — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">DIO<span>.FZ</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#about">About</a>
+      <a href="#portfolio">Portofolio</a>
+      <a href="#cv">CV</a>
+      <a href="#certificates">Sertifikat</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">// SIGMA MODE ON</p>
+        <h1 id="heroName">Dio Faiz<br><span>Rizqullah</span></h1>
+        <p class="tagline" id="heroTagline"></p>
+        <p class="hero-copy" id="heroText"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="btnPortfolio" href="#" target="_blank" rel="noopener">Lihat Portofolio <span>→</span></a>
+          <a class="btn btn-ghost" id="btnCvView" href="#" target="_blank" rel="noopener">Lihat CV <span>↗</span></a>
+          <a class="btn btn-ghost" id="btnCvDownload" href="#" download>Unduh CV <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img id="heroPhoto" src="" alt="Foto Dio Faiz Rizqullah">
+        </div>
+        <span class="sticker">100% GAS</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <span class="index">01</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo">
+          <img id="aboutPhoto" src="" alt="Foto Dio Faiz Rizqullah">
+        </div>
+        <div class="about-body">
+          <div id="aboutText"></div>
+          <ul class="skills" id="skillList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="section-head">
+        <span class="index">02</span>
+        <h2>Portofolio</h2>
+      </div>
+      <div class="cards" id="projectList"></div>
+      <a class="btn btn-primary" id="btnPortfolioBottom" href="#" target="_blank" rel="noopener">Buka file portofolio lengkap <span>→</span></a>
+    </section>
+
+    <section class="section" id="cv">
+      <div class="section-head">
+        <span class="index">03</span>
+        <h2>Curriculum Vitae</h2>
+      </div>
+      <div class="cv-grid">
+        <div>
+          <h3 class="cv-title">Pendidikan</h3>
+          <div class="timeline" id="educationList"></div>
+        </div>
+        <div>
+          <h3 class="cv-title">Pengalaman</h3>
+          <div class="timeline" id="experienceList"></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="btnCvBottom" href="#" target="_blank" rel="noopener">Lihat CV lengkap <span>↗</span></a>
+        <a class="btn btn-ghost" id="btnCvDownloadBottom" href="#" download>Unduh CV <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="section-head">
+        <span class="index">04</span>
+        <h2>Sertifikat</h2>
+      </div>
+      <div class="cards" id="certList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Dio Faiz Rizqullah</p>
+    <a id="linkedinLink" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
