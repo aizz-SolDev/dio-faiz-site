@@ -107,9 +107,13 @@ body::before {
 }
 .viewer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .viewer-actions .btn { padding: 10px 18px; font-size: 14px; }
-#viewerFrame { flex: 1; width: 100%; border: 0; background: #fff; }
-.viewer-fallback { margin: 0; padding: 10px 20px; text-align: center; font-size: 14px; color: var(--muted); }
-.viewer-fallback a { color: var(--accent); font-weight: 700; }
+.viewer-pages {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 16px; background: #2a2c33;
+  color: var(--muted); text-align: center;
+}
+.viewer-pages canvas { max-width: 100%; height: auto; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: none; } }
