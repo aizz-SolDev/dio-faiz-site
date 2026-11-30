@@ -8,7 +8,7 @@ window.SITE_DATA = {
     cv: "assets/CV-Dio-Faiz-Rizqullah.pdf"
   },
   photos: {
-    hero: "assets/DEWI%20(8).JPG",
+    hero: "assets/bg-dio.jpg",
     about: "assets/foto-1.jpg"
   },
   about: [
