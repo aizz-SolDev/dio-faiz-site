@@ -1,0 +1,23 @@
+import CosmicBackground from './components/CosmicBackground';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Portfolio from './components/Portfolio';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+
+export default function App() {
+  return (
+    <div className="relative min-h-screen bg-[#030A07] text-[#F0FDF4]">
+      <CosmicBackground />
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Portfolio />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
