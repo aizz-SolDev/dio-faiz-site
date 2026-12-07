@@ -1,13 +1,11 @@
 export const profileData = {
   name: 'Dio Faiz Rizqullah',
   shortName: 'Dio Faiz',
-  brand: 'DioFaiz.id',
+  brand: 'Dio Faiz Rizqullah',
   location: 'Malang, Jawa Timur / Kutai Timur',
   rotatingRoles: [
-    'Industrial Engineer',
-    'Ergonomics & Human Factors',
-    'OHS & Quality Analyst',
-    'Data & Process Improvement',
+    'Industrial Engineering',
+    'Ergonomics and Human Factors',
   ],
   heroBio:
     'Lulusan Teknik Industri Universitas Brawijaya (IPK 3.46/4.00) dengan fokus pada ergonomi, human factors, K3/OHS, analisis sistem kerja, dan pengolahan data fisiologis untuk meningkatkan efektivitas operasional.',
@@ -21,6 +19,8 @@ export const profileData = {
   linkedinUrl: 'https://www.linkedin.com/in/diofaiz/',
   instagramUrl: 'https://www.instagram.com/diofaiz/',
   instagramHandle: '@diofaiz',
+  cvPdfUrl: '/docs/CV-Dio-Faiz-Rizqullah.pdf',
+  portfolioPdfUrl: '/docs/Portofolio-Dio-Faiz-Rizqullah.pdf',
 };
 
 export const statsData = [
@@ -36,15 +36,13 @@ export const educationData = [
     degree: 'S1 Teknik Industri (Bachelor of Engineering)',
     period: 'Sep 2022 – Jul 2026',
     highlight: 'IPK 3.46 / 4.00 · Malang, Jawa Timur',
-    notes:
-      'Fokus pada Ergonomi, Perancangan Sistem Kerja, Manajemen Risiko K3/OHS, dan Pengolahan Data Fisiologis.',
   },
 ];
 
 export const experienceData = [
   {
     organization: 'PT PAL Indonesia',
-    role: 'Commercial Ship Division — On Job Trainee (Departemen Erection)',
+    role: 'Commercial Ship Division — On Job Trainee',
     period: 'Jan 2025 – Mar 2025',
     highlights: [
       'Mengobservasi alur manufaktur dan inspeksi kualitas pada proyek kapal Frigate Merah Putih.',
@@ -63,13 +61,13 @@ export const experienceData = [
     ],
   },
   {
-    organization: 'HMTI Universitas Brawijaya & Kepanitiaan',
-    role: 'External Relations HMTI-UB · Media Staff Kongres Mahasiswa Teknik',
-    period: 'Agu 2023 – Feb 2025',
+    organization: 'HMTI Universitas Brawijaya',
+    role: 'Staff of External Relations',
+    period: 'Mar 2024 – Feb 2025',
     highlights: [
-      'External Relations HMTI-UB (Mar 2024 – Feb 2025): Koordinasi pihak eksternal dan kesiapan operasional Kongres Mahasiswa Teknik.',
-      'Head of Media Division Campus Visit 2024 & Head of PDD Training Keilmuan 2023.',
-      'Staff Publikasi & Dokumentasi: Sagraha Ngabdi 2023, E-ART 2023, 18th IE UB Anniversary.',
+      'Served as Person in Charge (PIC) untuk koordinasi komunikasi eksternal dan kemitraan organisasi pada program kerja HMTI Universitas Brawijaya.',
+      'Menyiapkan kesiapan operasional venue, fasilitas, perlengkapan, dan perangkat komunikasi selama pelaksanaan Kongres Mahasiswa Teknik.',
+      'Memantau ketersediaan dan fungsionalitas peralatan acara guna mendukung kelancaran kegiatan himpunan.',
     ],
   },
 ];

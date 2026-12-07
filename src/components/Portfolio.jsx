@@ -1,38 +1,20 @@
-import { useEffect, useState } from 'react';
-import {
-  ArrowUpRight,
-  Award,
-  BadgeCheck,
-  FolderKanban,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { useState } from 'react';
+import { Award, BadgeCheck, Download, ExternalLink, FileText, Wrench } from 'lucide-react';
 import {
   achievementsData,
   certificationsData,
-  projectsData,
+  profileData,
   skillGroupsData,
 } from '../data/portfolioData';
 
 const tabs = [
-  { id: 'projects', label: 'Proyek', icon: FolderKanban },
   { id: 'certifications', label: 'Sertifikasi', icon: BadgeCheck },
   { id: 'achievements', label: 'Prestasi', icon: Award },
   { id: 'skills', label: 'Keahlian', icon: Wrench },
 ];
 
 export default function Portfolio() {
-  const [activeTab, setActiveTab] = useState('projects');
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  useEffect(() => {
-    if (!selectedProject) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject]);
+  const [activeTab, setActiveTab] = useState('certifications');
 
   return (
     <section
@@ -41,14 +23,87 @@ export default function Portfolio() {
     >
       <div className="mb-8 space-y-2">
         <p className="font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          Karya &amp; Kredensial
+          Dokumen &amp; Kredensial
         </p>
         <h2 className="font-heading text-3xl font-bold text-emerald-50 sm:text-4xl">
           Portofolio
         </h2>
         <p className="max-w-2xl text-sm text-[#94B8A8] sm:text-base">
-          Riset ergonomi, evaluasi K3/OHS di industri perkapalan, sertifikasi ISO &amp; AK3U, serta pencapaian akademik dan organisasi.
+          Akses CV dan portofolio lengkap dalam format PDF, serta daftar sertifikasi ISO &amp; AK3U, prestasi, dan keahlian teknis.
         </p>
+      </div>
+
+      {/* Dokumen PDF: CV & Portofolio */}
+      <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-[#071510]/85 p-5 backdrop-blur-sm sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+              <FileText className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="font-heading text-base font-bold text-emerald-50">
+                Curriculum Vitae (CV)
+              </h3>
+              <p className="text-xs text-[#94B8A8]">
+                Ringkasan pengalaman, pendidikan &amp; sertifikasi · PDF
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={profileData.cvPdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+            >
+              <span>Buka</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={profileData.cvPdfUrl}
+              download="CV-Dio-Faiz-Rizqullah.pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#22C55E] px-3 py-2 text-xs font-semibold text-[#020617] transition-colors hover:bg-emerald-400"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Unduh</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-[#071510]/85 p-5 backdrop-blur-sm sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+              <FileText className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="font-heading text-base font-bold text-emerald-50">
+                Portofolio Lengkap
+              </h3>
+              <p className="text-xs text-[#94B8A8]">
+                Skripsi EEG, REBA PT PAL Indonesia &amp; dokumentasi · PDF
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={profileData.portfolioPdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+            >
+              <span>Buka</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={profileData.portfolioPdfUrl}
+              download="Portofolio-Dio-Faiz-Rizqullah.pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#22C55E] px-3 py-2 text-xs font-semibold text-[#020617] transition-colors hover:bg-emerald-400"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Unduh</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Tab Navigation */}
@@ -81,63 +136,6 @@ export default function Portfolio() {
       </div>
 
       {/* Tab Panels */}
-      {activeTab === 'projects' && (
-        <div role="tabpanel" className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projectsData.map((project) => (
-            <article
-              key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-emerald-500/25 bg-[#071510]/85 p-6 backdrop-blur-sm transition-all duration-200 hover:border-emerald-400/50"
-            >
-              <div>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-emerald-400/30 bg-emerald-950/70 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
-                    {project.category}
-                  </span>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-emerald-50">
-                  {project.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#B6D4C6]">
-                  {project.summary}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.metrics.map((metric) => (
-                    <span
-                      key={metric}
-                      className="rounded-lg border border-teal-400/25 bg-teal-950/40 px-2.5 py-1 font-mono text-[11px] text-teal-200"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-emerald-500/15 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tools.slice(0, 3).map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-xs text-[#94B8A8]"
-                    >
-                      #{tool}
-                    </span>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/35 transition-colors hover:bg-emerald-500/25"
-                >
-                  <span>Detail Proyek</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-
       {activeTab === 'certifications' && (
         <div
           role="tabpanel"
@@ -215,109 +213,6 @@ export default function Portfolio() {
               </div>
             </div>
           ))}
-        </div>
-      )}
-
-      {/* Project Detail Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-project-title"
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-400/35 bg-[#071510] p-6 shadow-2xl sm:p-8"
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-emerald-500/20 pb-4">
-              <div>
-                <span className="font-mono text-xs font-semibold text-emerald-400 uppercase">
-                  {selectedProject.category}
-                </span>
-                <h3
-                  id="modal-project-title"
-                  className="font-heading mt-1 text-2xl font-bold text-emerald-50"
-                >
-                  {selectedProject.title}
-                </h3>
-                <p className="mt-1 text-xs text-[#94B8A8]">
-                  {selectedProject.subtitle}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Tutup detail proyek"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-950/60 text-emerald-200 transition-colors hover:bg-emerald-500/20"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="mt-5 space-y-5 text-sm leading-relaxed text-[#B6D4C6]">
-              <div>
-                <h4 className="font-heading mb-1.5 text-sm font-semibold text-emerald-300">
-                  Latar Belakang Masalah
-                </h4>
-                <p>{selectedProject.problem}</p>
-              </div>
-
-              <div>
-                <h4 className="font-heading mb-1.5 text-sm font-semibold text-emerald-300">
-                  Metodologi
-                </h4>
-                <p>{selectedProject.methodology}</p>
-              </div>
-
-              <div>
-                <h4 className="font-heading mb-1.5 text-sm font-semibold text-emerald-300">
-                  Hasil Utama
-                </h4>
-                <ul className="space-y-1.5">
-                  {selectedProject.results.map((res, i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                      <span>{res}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {selectedProject.recommendations.length > 0 && (
-                <div>
-                  <h4 className="font-heading mb-1.5 text-sm font-semibold text-emerald-300">
-                    Rekomendasi Perbaikan
-                  </h4>
-                  <ul className="space-y-1.5">
-                    {selectedProject.recommendations.map((rec, i) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />
-                        <span>{rec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div>
-                <h4 className="font-heading mb-2 text-sm font-semibold text-emerald-300">
-                  Tools &amp; Metode
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-lg border border-emerald-400/25 bg-emerald-950/70 px-2.5 py-1 font-mono text-xs text-emerald-200"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       )}
     </section>

@@ -121,11 +121,7 @@ export default function InteractiveLanyard() {
           <h2 className="font-heading text-lg font-bold tracking-tight text-emerald-50">
             DIO FAIZ RIZQULLAH
           </h2>
-          <p className="font-mono text-[11px] text-teal-300">
-            ERGONOMICS · OHS / AK3U · DATA ANALYSIS
-          </p>
-          <div className="flex items-center justify-between pt-2 text-[10px] text-[#94B8A8]">
-            <span>ID: UB-IE-2250607</span>
+          <div className="flex items-center justify-end pt-1 text-[10px] text-[#94B8A8]">
             <span className="text-emerald-400/90">Arahkan / Tarik Kartu</span>
           </div>
         </div>

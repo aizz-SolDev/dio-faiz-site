@@ -46,14 +46,9 @@ export default function About() {
               </div>
 
               <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">
-                <div>
-                  <p className="font-heading text-sm font-semibold text-emerald-50">
-                    {profileData.name}
-                  </p>
-                  <p className="text-xs text-emerald-300">
-                    {altPose ? 'Siap Berkarya & Berdampak' : 'S1 Teknik Industri · UB'}
-                  </p>
-                </div>
+                <p className="font-heading text-sm font-semibold text-emerald-50">
+                  {profileData.name}
+                </p>
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-[#030A07]/85 px-2.5 py-1 text-[11px] text-emerald-300 backdrop-blur-sm">
                   <Repeat className="h-3 w-3" aria-hidden="true" />
                   <span>Ganti Pose</span>
@@ -137,9 +132,11 @@ export default function About() {
                 <p className="mt-2 inline-block rounded-md border border-emerald-400/25 bg-emerald-950/60 px-2.5 py-1 font-mono text-xs text-emerald-200">
                   {edu.highlight}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#94B8A8]">
-                  {edu.notes}
-                </p>
+                {edu.notes && (
+                  <p className="mt-3 text-sm leading-relaxed text-[#94B8A8]">
+                    {edu.notes}
+                  </p>
+                )}
               </div>
             ))}
           </div>

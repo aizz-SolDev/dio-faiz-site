@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, FileText, Mail } from 'lucide-react';
 import { InstagramIcon, LinkedInIcon } from './SocialIcons';
 import { profileData } from '../data/portfolioData';
 import InteractiveLanyard from './InteractiveLanyard';
@@ -23,11 +23,6 @@ export default function Hero() {
     >
       <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-            <Sparkles className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-            <span>Terbuka untuk Peluang Engineering, OHS &amp; Operations</span>
-          </div>
-
           <div className="space-y-2">
             <p className="font-mono text-sm font-medium tracking-wider text-teal-300 uppercase">
               Halo, saya
@@ -57,6 +52,24 @@ export default function Hero() {
               className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-950/50 px-5 py-3 text-sm font-semibold text-emerald-100 transition-colors duration-200 hover:border-emerald-400/60 hover:bg-emerald-900/50"
             >
               <span>Hubungi Saya</span>
+            </a>
+            <a
+              href={profileData.cvPdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-500/30 bg-[#071510]/90 px-4 py-3 text-sm font-medium text-emerald-200 transition-colors duration-200 hover:border-emerald-400/60 hover:text-emerald-100"
+            >
+              <FileText className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <span>CV (PDF)</span>
+            </a>
+            <a
+              href={profileData.portfolioPdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-500/30 bg-[#071510]/90 px-4 py-3 text-sm font-medium text-emerald-200 transition-colors duration-200 hover:border-emerald-400/60 hover:text-emerald-100"
+            >
+              <FileText className="h-4 w-4 text-teal-300" aria-hidden="true" />
+              <span>Portofolio (PDF)</span>
             </a>
           </div>
 
